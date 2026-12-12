@@ -19,14 +19,22 @@ export default function PortfolioChatbot() {
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    scrollToBottom();
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const container = chatContainerRef.current;
+    if (container) {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [messages, isTyping]);
 
   const handleSend = (e: React.FormEvent) => {
@@ -99,8 +107,10 @@ export default function PortfolioChatbot() {
         </span>
       </div>
 
-      {/* Janela de Mensagens */}
-      <div className="mb-3 h-64 space-y-3 overflow-y-auto border-2 border-[#3d2b3f] bg-[#fffaf3] p-3 font-mono text-xs shadow-[inset_2px_2px_0px_#f0e2ec]">
+      <div
+        ref={chatContainerRef}
+        className="mb-3 h-64 space-y-3 overflow-y-auto border-2 border-[#3d2b3f] bg-[#fffaf3] p-3 font-mono text-xs shadow-[inset_2px_2px_0px_#f0e2ec]"
+      >
         {messages.map((msg, index) => (
           <div
             key={index}
@@ -130,10 +140,8 @@ export default function PortfolioChatbot() {
             <span className="animate-bounce delay-200">.</span>
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
 
-      {/* Caixa de Input */}
       <form onSubmit={handleSend} className="flex gap-2">
         <div className="flex items-center border-2 border-[#3d2b3f] bg-[#ffe4ec] px-2.5 font-mono text-xs font-bold text-[#3d2b3f]">
           <span>&gt;</span>
