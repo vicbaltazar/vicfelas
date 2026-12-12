@@ -184,7 +184,7 @@ export default function Home() {
               <div className="flex flex-col items-center justify-center text-center md:col-span-4">
                 <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-[#f48fb1] bg-[#fff5f9] p-1">
                   <img
-                    src="channels4_profile.jpg"
+                    src="/image/channels4_profile.jpg"
                     alt="Chico Bento — Chefe de QA"
                     className="h-full w-full rounded-full object-cover"
                   />
@@ -223,9 +223,14 @@ export default function Home() {
                 <h3 className="font-mono text-sm font-extrabold text-[#b83b62]">
                   ✿ Meus Projetos ({projects.length})
                 </h3>
-                <span className="font-mono text-[11px] text-[#7d4963]">
+                <a
+                  href="https://github.com/vicbaltazar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[11px] text-[#7d4963] underline-offset-2 hover:text-[#b83b62] hover:underline"
+                >
                   clique para ver no GitHub ↗
-                </span>
+                </a>
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {projects.map((project) => (
