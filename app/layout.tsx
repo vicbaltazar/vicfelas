@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Mono, JetBrains_Mono, Quicksand } from "next/font/google";
 import "./globals.css";
+import ScrollToTop from "@/components/ScrollToTop"; // ou "../components/ScrollToTop"
 
 const spaceMono = Space_Mono({
   subsets: ["latin"],
@@ -49,6 +50,7 @@ export default function RootLayout({
       <body
         className={`${spaceMono.variable} ${jetbrainsMono.variable} ${quicksand.variable} font-body antialiased`}
       >
+        <ScrollToTop />
         <div className="crt-overlay" />
         <div className="crt-vignette" />
         {children}
