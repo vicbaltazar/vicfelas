@@ -30,14 +30,14 @@ export const projects: Project[] = [
     href: "https://github.com/vicbaltazar/amor-doce-crud"
   },
   {
-    id: "sistema-bancario-pokemon",
-    title: "Sistema Bancário Pokémon",
-    fileName: "banco-pkmn.exe",
+    id: "grana-hub",
+    title: "Grana Hub",
+    fileName: "grana-hub.exe",
     description:
-      "Simulador de operações bancárias (depósito, saque, extrato) usando Pokémon como tema para tornar a lógica de back-end mais divertida de estudar.",
-    stack: ["Python"],
+      "Aplicação fullstack de gestão financeira pessoal para controle de receitas, despesas e planejamento orçamentário.",
+    stack: ["Next.js", "TypeScript", "Node.js", "Zod"],
     accent: "lime",
-    href: "https://github.com/vicbaltazar/sistema-bancario-pokemon"
+    href: "https://github.com/vicbaltazar/grana-hub",
   },
     {
     id: "convite-pra-sair",
